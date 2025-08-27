@@ -7,11 +7,12 @@ st.write("This is a web app for credit risk modeling. It predicts the risk based
 
 # User input
 st.markdown("## Input Features")
-st.write("Please provide the following information:")
+st.write("Please provide the data on the left in the sidebar.")
 # Numerical input:
+st.sidebar.header("Details on the applicant and the loan to be granted")
 age = st.sidebar.number_input("Age", 18, 80, 33)
-amount = st.sidebar.number_input("Credit amount", 250, 50000, 2000)
-duration = st.sidebar.number_input("Duration (months)", 4, 72, 18)
+amount = st.sidebar.number_input("Credit amount", 100, 50000, 2000)
+duration = st.sidebar.number_input("Duration (months)", 1, 72, 18)
 # Categorical input:
 sex = st.sidebar.selectbox("Sex", ["male", "female"])
 job = st.sidebar.selectbox("Job (0=unemployed, 3=highly qualified)", [0, 1, 2, 3])
@@ -31,6 +32,8 @@ saving_accounts_encoder = joblib.load("Saving accounts_encoder.pkl")
 checking_account_encoder = joblib.load("Checking account_encoder.pkl")
 purpose_encoder = joblib.load("Purpose_encoder.pkl")
 housing_encoder = joblib.load("Housing_encoder.pkl")
+
+st.markdown("## Prediction")
 
 if st.button("Predict Risk"):
     # Create a dataframe for the input
@@ -63,3 +66,8 @@ if st.button("Predict Risk"):
         st.success("The credit risk is LOW.")
     elif prediction[0] == "bad":
         st.error("The credit risk is HIGH.")
+
+st.markdown("### Notes")
+st.write("Fixed random seeds were set in the training.")
+st.write("The used model is `XGBoost`. It was evaluated using the accuracy metric.")
+st.write("Version from 2025-08-27")
